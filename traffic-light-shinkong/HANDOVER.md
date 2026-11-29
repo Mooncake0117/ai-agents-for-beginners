@@ -90,8 +90,10 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** c0414021 since 11/24 05:40 (fade_to_s 20 s since 11/24 05:42:06 "Settings
-  applied"); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
+- **Installed:** c9fa65e3 since 11/29 08:24; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+  same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
+  05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
+  Tell the versions apart by their own messages (whichver.py cannot separate close builds).
 - **Latest file:** see the commit table (section 11); to install.
 - **Watchdog / 00:00 restart** set up by the user 11/21 (restart seen 11/21 00:00:02-14,
   lights dark ~12 s). 1-min check, 2 s pause and DontShowUI suggested, not confirmed.
@@ -340,8 +342,9 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    lane (10:29:42, 14:45:39, 18:13:17). 00:00:02 "fixed cycle: HTTP server not running" is
    the old instance stopping during the daily restart.
 
-21. **11/27 log (58c99d12 installed 11/27 01:28:52; A Box-2 switched off 11/28 03:38) and
-   the 11/28 build:** 175 S + 179 N real exits, one flag (17:30:51 fast northbound all-red,
+21. **11/27 log (f18909da, installed 11/27 01:28:52 - corrected by the user: not 58c99d12;
+   live made a northbound car from B Box-2 at 14:24:33, which 58c99d12 would not) and the
+   11/28 build:** 175 S + 179 N real exits, one flag (17:30:51 fast northbound all-red,
    safe); every camera stage >= 97% (A CL2 97%). Rule a fired 3 times as intended.
    - p: A Cross-Line-2 counts as a southbound car backing out also while the car is still
      placed at B Box-1 but its latest boxes are back in the mouth. 19:34:20 the line was
@@ -359,6 +362,14 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
      (11/28 03:38: use --drop A:B2 for later logs).
    Verified: 16 days, no interaction, real exits and no-F-Box-0 stress identical, scenario
    tests no DANGER (one backing scenario releases GuiLan 1 s later).
+
+22. **11/28 log (Saturday; f18909da until 03:38, then 58c99d12; A Box-2 off from 03:38):**
+   95 S + 95 N real exits, 0 flagged (live and replays). Every stage 100% except A CL2 98%,
+   C/D/E Box-1 S 99%; A CL1 100% with A Box-2 off (one quiet day: judge on weekdays).
+   10:44:20-23: a northbound car that had just left still "stood" at A Box-1 and took the
+   next southbound car's A Box-1 and A Cross-Line-1; rule i made the car at B Box-2 (3 s
+   later warning, exit under red). Lost: 11:37:01 B Cross-Line-2 1 s after a southbound
+   car's B Cross-Line-1 (misfire, rule 5); 10:43:46 two-way meeting. No new rule.
 
 ## 9. How to analyse a new log and verify a change
 
@@ -382,8 +393,14 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    ```
    OLD_DIR = a folder with an older engine, e.g.
    `mkdir -p /tmp/live && git show 730ab509:traffic-light-shinkong/smart_B3_engine.py > /tmp/live/smart_B3_engine.py`.
-4. Before sending any changed .py file: discuss and get consent, then replay all logs
-   (check.py 0 flagged, margins.py no exit worse, rules_test.py no DANGER).
+4. Before sending any changed .py file, replay all logs: check.py (every real exit at least
+   as safe as the installed version), rules_test.py (no DANGER), the rule-interaction check
+   (combined copy = the single changes added, scratchpad work/conflictn.py), and the
+   no-F-Box-0 stress test: the same check.py on copies of the logs with every F Box-0
+   message removed, old vs new engine. Several rules lean on F Box-0 (south_start A Box-1
+   needs it, the roll-back rule needs its absence, the HuoShih stop ends on it); the test
+   shows a new version stays safe if camera F fails or F Box-0 is moved again. It never
+   replaces the real-log checks.
 5. Append a dated summary to `references/results-history.md`.
 6. Report per the user's rule 3: first continue the open discussion, then each
    false/alarm item of the new log in time order, without repeating old points.
