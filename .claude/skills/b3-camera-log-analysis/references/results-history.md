@@ -339,3 +339,10 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
   B B0, B B1 99%; 13:58:52 one southbound trip without A CL1/B B0/B B1 (nose-in pattern).
 - Live: 175 + 179 real exits, 1 flag (17:30:51 fast northbound all-red, safe).
 - For logs from 11/28 03:38 on: run the script with --drop A:B2.
+
+## 2026-11-28 (Saturday; f18909da until 03:38, 58c99d12 after; A Box-2 off from 03:38)
+
+- Correction: 11/27 ran f18909da (installed 11/27 01:28:52), not 58c99d12.
+- 95 S / 95 N trips (+4 both lines), run with --drop A:B2. Every stage 100% except A CL2 98%
+  and C/D/E B1 (S) 99%; A CL1 100% (95/95) after A Box-2 was switched off. No A Box-2
+  message at all after 03:38. Live: 95 + 95 real exits, 0 flagged.
