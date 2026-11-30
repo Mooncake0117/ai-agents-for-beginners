@@ -376,6 +376,15 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    08:36:30-39 a vehicle stood at A Box-1/B Box-0 without F Box-0 and left to HuoShih (F
    Box-2): counted as a southbound car, 9 s of 0x02/0x03 red; 19:53:16 a normal nose-in.
    No new rule.
+   The user asked (11/30) why 08:36:28-32 A Box-1 did not start the car and why nose-ins get
+   no 0x00 stop. Answer: F Box-0 at 08:36:20-23, then nothing for 3 s -> its candidate was
+   dropped at 08:36:26 (candidate_s 3 s); A Box-1 from 08:36:28 had no F Box-0 before it, and
+   A Box-1 alone does not start a car (HuoShih traffic brushes it); B Box-0 after A Box-1 did
+   at 08:36:34. Nose-ins never had a stop: the stop is for a car that had been past A Cross-
+   Line-1 / B Box-1 (or, since 11/26-11/28, backs over A Cross-Line-2 from A Box-2/B Box-0 or
+   B Box-1); at GuiLan for a northbound car past C/D Cross-Line-2. A box-only back-out is seen
+   only after its front box is quiet 3 s, when the car is already out (08:36:42 vs F Box-2 at
+   08:36:41), so a stop there would only add HuoShih red. Decided: no change.
 
 ## 9. How to analyse a new log and verify a change
 
