@@ -346,3 +346,8 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
 - 95 S / 95 N trips (+4 both lines), run with --drop A:B2. Every stage 100% except A CL2 98%
   and C/D/E B1 (S) 99%; A CL1 100% (95/95) after A Box-2 was switched off. No A Box-2
   message at all after 03:38. Live: 95 + 95 real exits, 0 flagged.
+
+## 2026-11-29 (Sunday; c9fa65e3 from 08:24:46; A Box-2 off)
+
+- 18 S / 18 N trips (very light). Every stage 100% except B CL1 17/18 (21:54:21). A CL1 18/18.
+- Live: 18 + 18 real exits, 0 flagged.

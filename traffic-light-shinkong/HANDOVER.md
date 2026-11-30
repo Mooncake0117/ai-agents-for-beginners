@@ -371,6 +371,12 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    later warning, exit under red). Lost: 11:37:01 B Cross-Line-2 1 s after a southbound
    car's B Cross-Line-1 (misfire, rule 5); 10:43:46 two-way meeting. No new rule.
 
+23. **11/29 log (Sunday, very light; c9fa65e3 from 08:24:46):** 18 S + 18 N real exits, 0
+   flagged (live and replay). Cameras fine (B CL1 missed once, 21:54:21; A CL1 18/18).
+   08:36:30-39 a vehicle stood at A Box-1/B Box-0 without F Box-0 and left to HuoShih (F
+   Box-2): counted as a southbound car, 9 s of 0x02/0x03 red; 19:53:16 a normal nose-in.
+   No new rule.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
