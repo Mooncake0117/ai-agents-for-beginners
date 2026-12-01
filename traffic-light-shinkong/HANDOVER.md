@@ -386,6 +386,22 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    only after its front box is quiet 3 s, when the car is already out (08:36:42 vs F Box-2 at
    08:36:41), so a stop there would only add HuoShih red. Decided: no change.
 
+24. **11/30 log (Monday, busy; c9fa65e3):** 230 S + 227 N real exits; one flag. Cameras all
+   >= 98% (A CL1 229/231 with A Box-2 off: good on a busy day). Rules a (2x), m (1x), f/p
+   (A CL2 back-out stops, 5x) fired as intended. The scratchpad was wiped on 12/01; old logs
+   must be uploaded again before the next all-day regression.
+   - 14:59:30-15:00:11: a northbound car crossed C/D Cross-Line-2 at 14:59:30-31, then was
+     unseen 22 s (between C/D/E Box-2 and B Box-2) -> lost after fade 20 s (14:59:52),
+     0x00 green 14:59:57; it reported B Box-2 again at 14:59:55 but no car fits a lone B
+     Box-2, so only B Cross-Line-2 at 15:00:07 made it a car: 0x00 red 15:00:09, car at A
+     Box-1 15:00:10, out 15:00:11 under 0x01 red (1 s margin). Planned rule r: a lane box
+     ahead of a car lost < 30 s ago that no other car explains brings that car back.
+     Needs the old logs for the regression.
+   - Record only: 14:43 dense southbound convoy with a car backing out and two northbound
+     cars: 3 southbound cars lost (~20 s extra 0x02/0x03 red); 15:30:17 B Cross-Line-1
+     misfire (rule 5); 17:41:07 and 14:51:58 northbound cars that left with B/A lines
+     missed (20 s extra 0x00 red).
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
