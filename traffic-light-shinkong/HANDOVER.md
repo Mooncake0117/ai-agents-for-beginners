@@ -402,6 +402,18 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
      misfire (rule 5); 17:41:07 and 14:51:58 northbound cars that left with B/A lines
      missed (20 s extra 0x00 red).
 
+25. **12/01 log (c9fa65e3):** 204 S + 205 N real exits, flags only fast northbound all-red
+   (safe). Cameras 99-100% (A CL1 203/204 with A Box-2 off). Rules: m 2x, a 1x, A CL2
+   back-out stops 7x. No unseen-car case like 11/30 15:00 (rule r still wanted).
+   - 14:29:41-14:30:30: southbound car #665 rocked over C/D Cross-Line-2 three times at the
+     GuiLan exit; one possible northbound car was "confirmed" by B Box-2 at 14:29:46, the
+     tail of northbound car #667 (out at 14:29:49) -> two phantoms lost after 20 s (~30 s
+     extra 0x00 red). Planned: rule j also for possible cars (keep-both) - a B Box-2 less
+     than 3 s after another northbound car was at B Box-2/B Cross-Line-2 does not confirm.
+   - Record only: 11:29:01 one northbound car too many (#351/#353 shift), ~40 s extra 0x00
+     red; 22:37:09 B Cross-Line-1 misfire while a northbound car passed (rule 5).
+   - Waiting for the user's zip of the 10/26-11/29 logs to verify r and the j extension.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).

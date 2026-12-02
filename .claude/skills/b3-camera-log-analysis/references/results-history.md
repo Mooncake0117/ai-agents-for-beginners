@@ -358,3 +358,8 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
   (11/24, also busy, was 88%); A CL2 98%; all other stages >= 99%.
 - Live: 230 + 227 real exits; one flag: 15:00:11 northbound exit under 0x00 red / 0x01 red
   after the car was unseen 22 s and dropped (fade 20 s).
+
+## 2026-12-01 (Tuesday; c9fa65e3; A Box-2 off)
+
+- 204 S / 205 N trips (+9 both lines). A CL1 203/204, A CL2 202/205; every other stage
+  >= 99%. Live: 204 + 205 real exits, flags only fast northbound all-red (safe).
