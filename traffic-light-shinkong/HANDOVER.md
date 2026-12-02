@@ -414,6 +414,16 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
      red; 22:37:09 B Cross-Line-1 misfire while a northbound car passed (rule 5).
    - Waiting for the user's zip of the 10/26-11/29 logs to verify r and the j extension.
 
+26. **12/02 build: rule r** (the user: replay only logs after A Box-2 off; 11/28-11/29 were lost
+   in the reset, so 11/30 + 12/01, two busy weekdays): a box inside the lane (A Box-2/B Box-0,
+   B Box-1, B Box-2) that no car explains, at or up to two boxes ahead of a car dropped as
+   lost less than 30 s ago, brings that car back. 11/30 14:59:55: 0x00 stays red, out under
+   0x01 green. Nothing else changes on 11/30/12/01 (also without F Box-0); scenario tests
+   identical; made-up: unseen car comes back, a lost phantom is not revived by another car.
+   Not built: rule j for possible cars - at 12/01 14:29 the B Box-2 reports (14:29:40-59)
+   were most likely a southbound car waiting at B Box-2, so it only delayed the phantom by
+   4 s and kept 0x02/0x03 red 6 s more at 14:28.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -473,7 +483,8 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | c0414021 | 11/23 northbound roll-back at HuoShih + no jump into C/D/E Box-1 (installed 11/24) |
 | f18909da | 11/26 rules a, b, c, f, i, k (item 19) |
 | 58c99d12 | 11/27 rules m, j; A Box-2 out of the health check (item 20) (installed 11/27 01:28) |
-| c9fa65e3 | 11/28 rule p, j improved (item 21) (**latest**) |
+| c9fa65e3 | 11/28 rule p, j improved (item 21) (installed 11/29 08:24) |
+| (this commit) | 12/02 rule r (item 26) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)

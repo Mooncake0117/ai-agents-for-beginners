@@ -86,7 +86,9 @@ confidence score:
   * Standing still is not leaving: while a car's box keeps reporting (once a
     second), its score holds and the lights stay.  A car that goes silent keeps
     its score hold_s (5 s), then fades to cut_pct (15%) by fade_to_s (25 s) and
-    ends.  A northbound car at B Box-1 or nearer HuoShih does not fade while
+    ends.  If a box inside the lane (A Box-2/B Box-0, B Box-1, B Box-2) that no
+    car explains reports at or up to two boxes ahead of it within 30 s, it was
+    only unseen and holds the lights again (11/30 14:59:55).  A northbound car at B Box-1 or nearer HuoShih does not fade while
     0x01 is not green.  Candidates outside the lane drop after candidate_s.
   * A message for no car fits: an unexplained lane box waits a few seconds and
     joins the car a cross-line then reveals behind it.
@@ -234,6 +236,7 @@ HEALTH_ROUTE = {
 SOUTH_ENTRY = {"A": [("A", "B1"), ("A", "CL1")],
                "B": [("B", "B0"), ("B", "B1"), ("B", "CL1")]}
 
+LOST_BACK_S = 30.0      # a car dropped as lost comes back if a lane box ahead of it reports this soon
 ROLLBACK_S = 30.0       # a northbound car that left at HuoShih may roll back into the mouth this long after
 LINGER_S = 5.0          # a finished car still takes repeats of its own boxes this long
 STAND_S = 30.0          # ... or of A Box-1 while it stands there, waiting to turn into HuoShih
@@ -606,12 +609,42 @@ class Tracker:
         elif spot == 9:
             self._new(t, key, N, 9, self.s.score_candidate_n)
         else:
+            back = self._lost_back(t, key, spot)
+            if back is not None:                        # (r) it was only unseen
+                self._attach(back, t, key, spot, None)
+                return
             self.orphans = [o for o in self.orphans if t - o[0] <= ORPHAN_S] + [(t, key)]
             self.e.trace(f"{label(key)}: no car fits yet")
             if spot in (4, 6) and self._south_unseen(t, spot):
                 v = self._new(t, key, S, spot, 0.0)     # (i) camera A missed it (11/24 14:09:19)
                 self._adopt(v, t, spot)
                 self._attach(v, t, key, spot, None, created=True)
+
+    def _lost_back(self, t, key, spot):
+        """(r) A box inside the lane (A Box-2/B Box-0, B Box-1, B Box-2) that no car explains,
+        at or up to two boxes ahead of a car dropped as lost less than LOST_BACK_S ago: that car
+        was only unseen, not gone (11/30 14:59:55: northbound car unseen 22 s, 0x00 green, then
+        B Box-2 again). It holds the lights again."""
+        if spot not in (3, 4, 6):
+            return None
+        for v in reversed(self.done):
+            if t - v.end_time > LOST_BACK_S:
+                break
+            if v.state != "cancelled" or not v.end_reason.startswith("lost"):
+                continue
+            if not 0 <= self._box_steps(v, spot) <= 2 or self._blocked(v, spot, t):
+                continue
+            self.done.remove(v)
+            if (v.active_since, v.end_time) in self.active_spans:
+                self.active_spans.remove((v.active_since, v.end_time))
+            v.state = "leaving" if v.exit_time is not None else "active"
+            v.end_time, v.end_reason, v.parked = None, "", False
+            v.seen = v.progress = v.moved = t
+            if v not in self.vehicles:
+                self.vehicles.append(v)
+            self.e.event(f"{self._name(v)} back ({label(key)}): it was only unseen, not gone", "EVENT")
+            return v
+        return None
 
     def _south_unseen(self, t, spot):
         """(i) B Box-0 and then B Box-1 / B Box-2 within 3 s that no car explains, with no
