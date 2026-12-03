@@ -364,7 +364,7 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
 - 204 S / 205 N trips (+9 both lines). A CL1 203/204, A CL2 202/205; every other stage
   >= 99%. Live: 204 + 205 real exits, flags only fast northbound all-red (safe).
 
-## 2026-12-02 (Wednesday; c3cdb4e5 from 00:00; A Box-2 off)
+## 2026-12-02 (Wednesday; c9fa65e3 - c3cdb4e5 only from 12/03 00:00; A Box-2 off)
 
 - 245 S / 248 N trips (+13 both lines). A CL1 243/245, A CL2 245/248; all other stages
   >= 98%. Live: 245 + 248 real exits; flags: fast northbound all-red (safe) and the
