@@ -107,8 +107,8 @@ confidence score:
     A southbound car that reached A Box-2/B Box-0 and crosses A Cross-Line-2
     backwards had been past the line, even if A Cross-Line-1 missed it.  A
     Cross-Line-2 also counts as a southbound car backing out while the car is
-    still placed at B Box-1 but its latest boxes are back in the mouth (11/27
-    19:34:20).
+    still placed at B Box-1 but its latest boxes are back in the mouth, the same
+    second counting as latest (11/27 19:34:20, 12/02 15:09:31).
   * Roll-back at HuoShih: a northbound car that left at HuoShih 3-30 s ago may
     roll back into the mouth.  When A Box-2/B Box-0 report again after 3 s of
     quiet and F Box-0 has not reported since it left, that car holds the lights
@@ -826,8 +826,8 @@ class Tracker:
                 # mouth (A Box-1, A Box-2/B Box-0): A Cross-Line-2 is it backing out (11/27 19:34:20)
                 back_in_mouth = (v.direction == S and spot == EXIT_LINE[N] and past == 2 and v.in_lane
                                  and max(v.zones.get(k, -1e18) for k in HUOSHIH_MOUTH)
-                                 > max((last for k, last in v.zones.items()
-                                        if not k[1].startswith("CL") and SPOT[k] > MOUTH[S]), default=-1e18)
+                                 >= max((last for k, last in v.zones.items()
+                                         if not k[1].startswith("CL") and SPOT[k] > MOUTH[S]), default=-1e18) - 1.0
                                  and t - max(v.zones.get(k, -1e18) for k in HUOSHIH_MOUTH) <= self.s.occupied_s)
                 if (0 <= past <= 1 or just_back or back_in_mouth) and (reverse is None or v.vid < reverse.vid):
                     reverse = v

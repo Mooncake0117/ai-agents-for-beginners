@@ -424,6 +424,21 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    were most likely a southbound car waiting at B Box-2, so it only delayed the phantom by
    4 s and kept 0x02/0x03 red 6 s more at 14:28.
 
+27. **12/02 log (c3cdb4e5 from the 00:00 restart) and the 12/03 build:** 245 S + 248 N real
+   exits. Cameras >= 98% (A CL1 99%). Rules: m 3x, a 6x, A CL2 back-out stops 5x, roll-back
+   2x, r 0x. 00:00:03 "fixed cycle: HTTP server not running" = the restart, harmless.
+   - p fixed: 15:09:31 a southbound car at B Box-1 backed out over A Cross-Line-2, but A
+     Box-1 and B Box-1 reported in the same second, so p (mouth report strictly newer)
+     ignored the line: no 0x00 stop, 20 s of 0x02/0x03 red for nothing. Now the mouth report
+     may be up to 1 s older. Only that moment changes on 11/30-12/02; checks identical.
+   - 13:47:19-13:50:35: a car stood in C Box-2 (the GuiLan exit) 3.5 min, other southbound
+     cars queued behind it (lost after 20 s, their boxes went to the first car). The 60 s
+     limit released 0x02/0x03 at 13:48:12 and 13:49:48; when they pulled out at 13:50:35,
+     GuiLan had only the 2 s countdown (GuiLan nearly empty then). Told the user; no change
+     unless the user wants another limit for cars waiting in the GuiLan exit.
+   - Record only: GuiLan-exit rocking southbound cars making possible northbound cars that
+     fade after 20 s (10:30-10:31, 11:37-11:38): keep-both as designed.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -484,7 +499,8 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | f18909da | 11/26 rules a, b, c, f, i, k (item 19) |
 | 58c99d12 | 11/27 rules m, j; A Box-2 out of the health check (item 20) (installed 11/27 01:28) |
 | c9fa65e3 | 11/28 rule p, j improved (item 21) (installed 11/29 08:24) |
-| c3cdb4e5 | 12/02 rule r (item 26) (**latest**) |
+| c3cdb4e5 | 12/02 rule r (item 26) (installed 12/02 00:00) |
+| (this commit) | 12/03 rule p same-second fix (item 27) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)
