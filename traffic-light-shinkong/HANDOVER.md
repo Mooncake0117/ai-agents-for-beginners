@@ -526,7 +526,7 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | c9fa65e3 | 11/28 rule p, j improved (item 21) (installed 11/29 08:24) |
 | c3cdb4e5 | 12/02 rule r (item 26) (installed 12/03 00:00 TPE) |
 | 419808ec | 12/03 rule p same-second fix (item 27) (runs from 12/04 00:00) |
-| (this commit) | 12/04 rule q (item 29) (**latest**) |
+| 5892fd88 | 12/04 rule q (item 29) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)
