@@ -370,3 +370,9 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
   >= 98%. Live: 245 + 248 real exits; flags: fast northbound all-red (safe) and the
   13:47-13:50 queue at the GuiLan exit (car standing 3.5 min in C Box-2; out at 13:50:35
   with GuiLan in its 2 s countdown).
+
+## 2026-12-03 (Thursday; c3cdb4e5 from 00:00; A Box-2 off)
+
+- 195 S / 198 N trips (+7 both lines). A CL1 194/195, B B0 S 194/195, C/D CL1 194/195, C/D
+  CL2 196/198, A CL2 193/198; all others 100%. Live: 194 + 198 real exits, flags only fast
+  northbound all-red (safe).

@@ -440,6 +440,15 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    - Record only: GuiLan-exit rocking southbound cars making possible northbound cars that
      fade after 20 s (10:30-10:31, 11:37-11:38): keep-both as designed.
 
+28. **12/03 log (c3cdb4e5 from 00:00):** 194 S + 198 N real exits, flags only fast northbound
+   all-red (safe). Cameras >= 97% (A CL1 99%, A CL2 97%). Rules: A CL2 back-out stops 5x,
+   roll-back 1x (17:05:42, resolved), r 0x. 419808ec would change nothing on 12/03. Lost (3,
+   ~20 s extra 0x02/0x03 red each): 11:14:54 A Cross-Line-1 and 16:31:16 B Cross-Line-1
+   fired while northbound cars passed (misfires, rule 5); 15:27:51 a southbound and a
+   northbound car passed each other, the northbound car's C/D/E Box-2 made the previous
+   southbound car look rolled back, so it took the new car's C/D Cross-Line-1 (record).
+   No new rule.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
