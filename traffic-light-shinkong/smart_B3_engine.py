@@ -101,6 +101,10 @@ confidence score:
     outside, it still holds the lights for gone_s first, as A Cross-Line-2
     fires for some southbound cars driving in: a message further in during
     that time means it did not back out, and the countdown goes on.
+  * The HuoShih mouth is one car wide: while a northbound car stands in it (in the
+    lane after B Cross-Line-2, or over A Cross-Line-2 but still at A Box-1 waiting
+    to turn), A Cross-Line-1 is not a southbound car coming in (the user, 12/03
+    11:14:54).  Not for a car back after a roll-back (keep both there).
   * The HuoShih mouth is one car wide, so while a southbound car backs into it
     from deeper in, a "new" southbound car seen only in the mouth since then
     (its rear, or a line it set off while reversing) is that same car.
@@ -749,6 +753,24 @@ class Tracker:
                     return v
         return None
 
+    def _north_in_mouth(self, t):
+        """(q) A northbound car in the one-car-wide HuoShih mouth now: in the lane with A Box-1,
+        A Box-2 or B Box-0 just reported, or already over A Cross-Line-2 but still standing at
+        A Box-1, waiting to turn into HuoShih (12/03 11:14:44-56).  A car that left without A
+        Cross-Line-2 (its boxes went quiet) may be gone: A Box-1 is then the next car coming in
+        (12/01 14:06:45-47).  A car in the lane counts only after B Cross-Line-2 (its whole route,
+        the user's series; 12/03 10:44:42 a car 1 s after D Cross-Line-2 had a southbound car's
+        B Box-0), and not when it is back after a roll-back (keep both: it may be a southbound
+        car coming in)."""
+        for u in self.vehicles:
+            if u.direction != N or u.back_at is not None:
+                continue
+            here = (u.in_lane and 5 in u.crossed) or (self._standing(u, t) and EXIT_LINE[N] in u.crossed)
+            if here and any(
+                    t - u.zones.get(k, -1e18) <= self.s.occupied_s for k in HUOSHIH_MOUTH):
+                return u
+        return None
+
     def _join_mouth(self, v, t):
         """A Box-2 / B Box-0 reported by no car a moment before this southbound
         car's A Box-1: the order of messages within one second is not known, so
@@ -763,8 +785,11 @@ class Tracker:
     def _line(self, t, key, spot, move):
         cam = key[0]
         best, best_rank = None, None
+        # (q) the HuoShih mouth is one car wide: while a northbound car stands in it, an A
+        # Cross-Line-1 is not a southbound car coming in (the user, 12/03 11:14:54)
+        north_mouth = self._north_in_mouth(t) if move == S and spot == 2 else None
         for v in self.vehicles:
-            if v.direction != move:
+            if v.direction != move or north_mouth is not None:
                 continue
             prev = v.crossed.get(spot)
             # the other GuiLan camera reporting the crossing of a car that just went
@@ -836,7 +861,7 @@ class Tracker:
                 self._revive(reverse, t, f"{label(key)} backwards")
             self._backwards(reverse, t, key, spot)
         if move == S and spot == 2:
-            mouth = reverse or self._in_mouth(t)
+            mouth = reverse or self._in_mouth(t) or north_mouth
             if mouth is not None:
                 # the HuoShih mouth is one car wide: the car in it set the line off (rolling
                 # back, crossing again, a misfire); no second car appears there (10/30 13:10:35)
