@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 419808ec from 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 5892fd88 from 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -201,6 +201,10 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
   backing out of the lane. Most "GuiLan back-out" stops on 10/29-10/30 were such cars.
 - The IP-CAMs have **no "one crossing per vehicle" option**.
 - The user will **adjust camera A's angle** on site (log after that still to come).
+- **F Box-0** (12/05): moved so northbound cars leaving the lane toward F Box-2 do not
+  trigger it, but it still fires for a northbound car turning toward F Box-1 (A Box-1 ->
+  F Box-0 -> F Box-1) and for a southbound car backing out the way it nosed in. Only exits
+  toward F Box-2 (A Box-1 -> A Cross-Line-2 -> A Box-1 -> F Box-2) avoid it.
 
 ## 8. Open questions (waiting for the user's decision: do NOT implement)
 
@@ -464,6 +468,27 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    Cross-Line-2 had taken the southbound car's B Box-0) and the roll-back scenario lost
    2 s. Final: 11/30-12/03 real exits and no-F-Box-0 identical, scenarios identical.
 
+30. **12/04 log (419808ec from 00:00):** 178 S + 177 N real exits, flags only fast
+   northbound all-red (safe). Cameras >= 99% (A CL1 178/179, A CL2 176/177). Rules: m 2x
+   (13:44:57 correct: car at A Box-1 + A Cross-Line-1 never went in), a 3x, A CL2 back-out
+   stops 3x, roll-back 0x, r 0x. Lost (2): 10:42:21 a northbound car left without A
+   Cross-Line-2 just as the waiting southbound car went in (camera miss; the program
+   could not tell; 0x01 held ~25 s, safe); 15:52:32 B Cross-Line-1 fired while a
+   northbound car passed (misfire, rule 5) -> phantom southbound car that later took the
+   real one's trip, 0x02/0x03 red ~15 s extra. 11:10-11:11 a car stood 60 s in E Box-2 at
+   the GuiLan exit (parked rule released it). B-E silent 07:04-07:54: no lane traffic.
+
+31. **12/05 build: rule s (the user's 12/03 10:44:46 point):** at 10:44:42 a northbound
+   car 1 s after D Cross-Line-2 (at C/D/E Box-2) took B Box-0/B Box-1 by jumping over a
+   quiet B Box-2, because the ranking puts cars in the lane first; the southbound car at
+   A Box-1 (#128) then had nothing past the mouth, its B Cross-Line-1 made a new car #131
+   and m dropped #128. Now a northbound car jumping over a quiet B Box-2 (no message
+   2.5 s) into B Box-1 comes last among the cars ahead, so a southbound car at A Box-1 /
+   in the mouth takes it. A first draft (no jump at all) was wrong on 12/01 14:30:56: B
+   Box-2 was busy with the leaving southbound car and the northbound car really was at B
+   Box-1. Final: lights and events identical on 11/30-12/04, check.py the same, 23
+   scenarios identical + new S1 (12/03 10:44 messages without F Box-0: one southbound car).
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -489,11 +514,12 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 4. Before sending any changed .py file, replay all logs: check.py (every real exit at least
    as safe as the installed version), rules_test.py (no DANGER), the rule-interaction check
    (combined copy = the single changes added, scratchpad work/conflictn.py), and the
-   no-F-Box-0 stress test: the same check.py on copies of the logs with every F Box-0
-   message removed, old vs new engine. Several rules lean on F Box-0 (south_start A Box-1
-   needs it, the roll-back rule needs its absence, the HuoShih stop ends on it); the test
-   shows a new version stays safe if camera F fails or F Box-0 is moved again. It never
-   replaces the real-log checks.
+   light diff old vs new engine on every replayed day (only logs after A Box-2 was switched
+   off, 11/28 03:38, are replayed; the user agreed 12/02).
+   The no-F-Box-0 stress test is **discontinued** (the user, 12/05): F Box-0 also fires for
+   northbound cars turning toward F Box-1 and for southbound back-outs (section 7), so a
+   log without it is not a real failure to test against. Use such a copy only to reproduce
+   a case the user points at.
 5. Append a dated summary to `references/results-history.md`.
 6. Report per the user's rule 3: first continue the open discussion, then each
    false/alarm item of the new log in time order, without repeating old points.
@@ -522,11 +548,12 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 95eea501 | 11/23 GuiLan Box-1 rules + HuoShih mouth rule |
 | c0414021 | 11/23 northbound roll-back at HuoShih + no jump into C/D/E Box-1 (installed 11/24) |
 | f18909da | 11/26 rules a, b, c, f, i, k (item 19) |
-| 58c99d12 | 11/27 rules m, j; A Box-2 out of the health check (item 20) (installed 11/27 01:28) |
+| 58c99d12 | 11/27 rules m, j; A Box-2 out of the health check (item 20) (installed 11/28 03:38) |
 | c9fa65e3 | 11/28 rule p, j improved (item 21) (installed 11/29 08:24) |
 | c3cdb4e5 | 12/02 rule r (item 26) (installed 12/03 00:00 TPE) |
 | 419808ec | 12/03 rule p same-second fix (item 27) (runs from 12/04 00:00) |
-| 5892fd88 | 12/04 rule q (item 29) (**latest**) |
+| 5892fd88 | 12/04 rule q (item 29) (runs from 12/05 00:00) |
+| (next) | 12/05 rule s (item 31) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)
