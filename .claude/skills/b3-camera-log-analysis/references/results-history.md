@@ -382,3 +382,9 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
 - 179 S / 177 N trips (+4 both lines). A CL1 178/179, B B0 S 178/179, B CL1 178/179, C/D CL1
   178/179, A CL2 176/177; all other stages 100%. B-E silent 07:04-07:54 (no lane traffic).
 - Live: 178 + 177 real exits, flags only fast northbound all-red (safe).
+
+## 2026-12-05 (Saturday; 5892fd88 from 00:00; A Box-2 off)
+
+- 84 S / 85 N trips (+1 both lines, 1 unclear: 14:57:53 southbound nose-in backed out).
+  Every stage 100% except C/D CL1 83/84 and A CL2 84/85.
+- Live: 83 + 85 real exits, 0 flagged.

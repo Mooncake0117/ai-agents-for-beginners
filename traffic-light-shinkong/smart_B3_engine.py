@@ -100,7 +100,10 @@ confidence score:
     a backwards entry line (A Cross-Line-2 / C/D Cross-Line-1) is what put it
     outside, it still holds the lights for gone_s first, as A Cross-Line-2
     fires for some southbound cars driving in: a message further in during
-    that time means it did not back out, and the countdown goes on.
+    that time means it did not back out, and the countdown goes on.  When the
+    arterial stop of a southbound car backing out at HuoShih ends because it was
+    seen outside (F Box-0 / F Box-1 / F Box-2), A Box-2/B Box-0 are quiet and it
+    reported nothing past the mouth since, the car has gone too (12/05 14:58:03).
   * The HuoShih mouth is one car wide: while a northbound car stands in it (in the
     lane after B Cross-Line-2, or over A Cross-Line-2 but still at A Box-1 waiting
     to turn), A Cross-Line-1 is not a southbound car coming in (the user, 12/03
@@ -1367,6 +1370,18 @@ class Tracker:
                 # since the stop began: the car itself has gone too (11/23 11:21:47, 11:22:32;
                 # not 11/20 13:08:26: back in over D Cross-Line-2; not 14:12:17: in C/D Box-2)
                 v.out_why = f"its GuiLan stop ended: {why}"
+                self._backed_out(v, t)
+            if (d == S and v.live and v.in_lane and why.startswith(("seen outside", label(HUOSHIH_OUT)))
+                    and (v.front - MOUTH[S]) * SIGN[S] <= 0
+                    and t - max(self.last.get(k, -1e18) for k in HUOSHIH_MOUTH[1:]) >= s.gone_s
+                    and not any(last >= stop.start for k, last in v.zones.items()
+                                if (SPOT[k] - MOUTH[S]) * SIGN[S] > 0
+                                or LINE_MOVES.get(k[1]) == S)):
+                # (t) the same at HuoShih: its stop ended because it was seen outside (F Box-0 /
+                # F Box-1 / F Box-2), A Box-2/B Box-0 are quiet, and it neither crossed a line
+                # inwards nor reported past the mouth since the stop began: the car has gone
+                # too (12/05 14:58:03: B Box-0 in the second of its A Cross-Line-2 kept it in)
+                v.out_why = f"its HuoShih stop ended: {why}"
                 self._backed_out(v, t)
 
     def _backed_out(self, v, t):

@@ -7,7 +7,7 @@ e = C.engine(sys.argv[1])
 flt = sys.argv[2] if len(sys.argv) > 2 else ""
 wall = datetime(2026, 10, 30, 12, 0, 0)
 
-def run(name, script, until, **settings):
+def run(name, script, until, step=0.5, phase=0.0, **settings):
     if flt not in name:
         return
     log = []
@@ -18,7 +18,7 @@ def run(name, script, until, **settings):
     for t in range(0, 3):
         eng.tick(float(t), wall)
     events = sorted(script)
-    t = 3.0
+    t = 3.0 + phase
     while t <= until:
         for ev in [x for x in events if x[0] <= t]:
             eng.message(*ev)
@@ -26,7 +26,7 @@ def run(name, script, until, **settings):
         out = eng.tick(t, wall)
         if out[0][0] == "green" and out[1][0] == "green":
             log.append(f"{t:6.2f} DANGER 0x00 and 0x01 green together")
-        t += 0.5
+        t += step
     print(f"== {name}")
     for line in log:
         if " INFO " not in line:
@@ -146,3 +146,10 @@ sj = [(5.0, "A", "B1"), (5.1, "D", "B2"), (5.2, "D", "CL2"), (5.3, "C", "B2"), (
       (19.0, "E", "B1"), (20.0, "C", "B1"), (20.1, "C", "B2"), (20.2, "E", "B1"), (21.0, "C", "B1"),
       (21.1, "C", "CL1"), (21.2, "D", "CL1"), (21.3, "E", "B1"), (22.0, "C", "B1"), (22.1, "C", "B2")]
 run("S1 N just in at GuiLan, S in from A Box-1: B Box-1 is the southbound car's, one car", sj, 30)
+# (t) a southbound car backs out over A Cross-Line-2 with B Box-0 in the same second, then F Box-2:
+# it has gone (12/05 14:57:52-14:58:02; one tick a second as on the PC)
+tb = [(3.0, "F", "B0"), (4.0, "F", "B0"), (8.0, "A", "B1"), (9.0, "B", "B0"), (10.0, "A", "B1"), (10.0, "B", "B1"),
+      (11.0, "A", "CL1"), (11.0, "B", "B0"), (12.0, "A", "B1"), (12.0, "B", "B0"), (12.0, "B", "B1"),
+      (13.0, "B", "B0"), (13.0, "B", "B1"), (14.0, "A", "B1"), (14.0, "B", "B0"), (14.0, "B", "B1"),
+      (15.0, "A", "CL2"), (15.0, "B", "B0"), (16.0, "A", "B1"), (17.0, "F", "B2"), (18.0, "F", "B2")]
+run("T1 S backs out over A Cross-Line-2, seen at F Box-2: the car has gone", tb, 30, step=1.0, phase=0.995)
