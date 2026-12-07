@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 7a91685c from 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 9fddc0dd from 12/07 00:00; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -509,6 +509,18 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    old engine re-armed a second stop for a car already seen at F Box-2) + new T1.
    rules_test.run() takes step/phase: T1 ticks once a second like the PC (with 0.5 s
    ticks the retreat rule ends that car anyway and the case does not show).
+
+34. **12/06 log (7a91685c from 00:00, Sunday):** 24 S + 23 N real exits; flags only fast
+   northbound all-red (18:48:14, 20:28:09, 20:45:49; car out 4 s after C/D Cross-Line-2,
+   before 0x01 turned green; safe). Cameras 100% except F B0 23/24. 9fddc0dd would change
+   nothing. Nothing lost. Record only: 5 "left the mouth" candidates (02:34, 18:02, 19:01,
+   20:28, 20:46) were HuoShih cars passing straight, F Box-0 -> A Box-1 -> F Box-2 within
+   0-2 s, each 0x02/0x03 red ~5 s; ending them on F Box-2 was not built (a car on HuoShih
+   beside a real entering car can fire F Box-2, which would cut that car's warning).
+   11:22:04-08 B Box-0 alone, then A Box-1 / A Cross-Line-2 / F Box-0: a nose-in backing
+   out with A Box-1 and A Cross-Line-1 missed on the way in; no car made, nothing needed.
+   20:44:05 A Cross-Line-1 and -2 in one second for a car driving in: held 3 s, back in at
+   B Box-1, 0x00 red 2 s (as designed).
 
 ## 9. How to analyse a new log and verify a change
 
