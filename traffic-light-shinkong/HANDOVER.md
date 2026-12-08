@@ -522,6 +522,24 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    20:44:05 A Cross-Line-1 and -2 in one second for a car driving in: held 3 s, back in at
    B Box-1, 0x00 red 2 s (as designed).
 
+35. **12/07 log (9fddc0dd from 00:00, Monday):** 242 S + 247 N real exits. Cameras 100%
+   except A CL2 241/247. Rules: a 4x, A CL2 back-out stops 4x, t/m/r/roll-back 0x.
+   Lost (5, all safe): B Cross-Line-2 fired while southbound cars passed (10:39:11,
+   11:02:48) and B Cross-Line-1 while northbound cars passed (11:16:59, 12:20:42):
+   misfires, rule 5; 11:37:10 keep-both possible northbound car at a rocking GuiLan exit.
+   **Flag 10:45:35:** southbound #313 stood ~65 s in the GuiLan exit (C Box-2, 10:44:29-
+   10:45:34; E Box-1 busy the whole time); the 60 s limit released 0x02/0x03 (green
+   10:45:33), the car pulled out at 10:45:35 during the new 3 s countdown, i.e. under
+   GuiLan green. Same pattern as 12/02 13:47-13:50 and 12/04 11:10-11:11: every southbound
+   car that stood 60 s in the GuiLan exit (3 in 11/30-12/07) was a real car waiting to
+   merge, out 5-47 s after the release. Tested (not built): 180 s instead of 60 s for a
+   southbound car in the GuiLan exit -> all three leave under GuiLan red; cost 0x02/0x03
+   red +67 s (12/02), +45 s (12/04), +4 s (12/07); nothing else changes 11/30-12/07.
+   **Asked the user** (the 60 s limit is their decision, section 6).
+   **Also asked:** rule t (item 33) is close to the "seen outside = backed out" rule the
+   user declined on 11/21 (open question 3); built 12/06 under the 11/26 delegation without
+   noticing that note. Keep or revert, per the user's answer.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
