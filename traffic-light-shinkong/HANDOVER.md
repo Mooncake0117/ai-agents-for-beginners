@@ -626,7 +626,8 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 419808ec | 12/03 rule p same-second fix (item 27) (runs from 12/04 00:00) |
 | 5892fd88 | 12/04 rule q (item 29) (runs from 12/05 00:00) |
 | 7a91685c | 12/05 rule s (item 31) (runs from 12/06 00:00) |
-| 9fddc0dd | 12/06 rule t (item 33) (**latest**) |
+| 9fddc0dd | 12/06 rule t (item 33) (runs from 12/07 00:00) |
+| 63f6537d | 12/08 rule u (item 36) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)
