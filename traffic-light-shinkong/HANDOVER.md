@@ -119,6 +119,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
 | backing_stop * | On (since 10/27 09:36) | stop the arterial behind a car backing out |
 | backing_clear_s | 3 | release after F Box-0 / GuiLan boxes |
 | max_red | 60 | a car that does not move holds the lights at most 60 s ("parked") |
+| max_red_exit | 20 | ... a southbound car with C/D/E Box-1 reporting (front in the GuiLan intersection), rule u (new setting, default used) |
 | gone_s | 3 | car ends this long after its exit line with no further movement |
 | hold_s / fade_to_s | 5 / 20 * (25 before 11/24) | silent car keeps its score / fades to the cut-off |
 | occupied_s | 2.5 | a box counts as occupied this long after its last message |
@@ -177,7 +178,10 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
   rule for a car waiting at A Box-1 to turn into HuoShih.
 - **Keep the 60 s limit** (max_red). The user: "once it moves again, it is a new car and
   your program has to decide which way it will go". The 60 s limit was shown NOT to be
-  the cause of the 10/28 12:40 case.
+  the cause of the 10/28 12:40 case. **Except (12/08, the user):** a southbound car standing
+  with C/D/E Box-1 reporting has its front in the GuiLan intersection, seen from every
+  side, so 0x02/0x03 turning green is not unsafe: it is released after 20 s (rule u).
+- **Rule t is kept** (the user, 12/08), although close to the rule declined on 11/21.
 - **No arterial stop for a mouth-only car** (a car that reaches A Box-2 but never passed
   A Cross-Line-1 and backs out to HuoShih: 10/30 12:22:59, 10/31 12:17:11, 13:26:48).
 - **Keep-both** only at the GuiLan C/D Cross-Line-2 (roll-back vs new northbound car) and
@@ -535,10 +539,27 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    merge, out 5-47 s after the release. Tested (not built): 180 s instead of 60 s for a
    southbound car in the GuiLan exit -> all three leave under GuiLan red; cost 0x02/0x03
    red +67 s (12/02), +45 s (12/04), +4 s (12/07); nothing else changes 11/30-12/07.
-   **Asked the user** (the 60 s limit is their decision, section 6).
+   **Asked the user** (the 60 s limit is their decision, section 6). **Answer (12/08):** not
+   180 s; a car with C/D/E Box-1 reporting is in the intersection and seen from every side,
+   so release it sooner, after 20 s (item 36).
    **Also asked:** rule t (item 33) is close to the "seen outside = backed out" rule the
-   user declined on 11/21 (open question 3); built 12/06 under the 11/26 delegation without
-   noticing that note. Keep or revert, per the user's answer.
+   user declined on 11/21 (open question 3). **Answer: keep rule t.** It did nothing on
+   12/07 because there every HuoShih stop ended with the car driving in again (4x) or
+   already backed out the normal way (11:15:23); it only acts when the stop ends "seen
+   outside" while the car is still held in the lane (12/05 14:58 only, so far).
+
+36. **12/08 build: rule u (asked by the user):** a southbound car whose front is at C/D/E
+   Box-1 (Box-1 reported within gone_s) and has not moved for max_red_exit (new setting,
+   20 s) stops holding 0x02/0x03 ("has waited 20 s at C/D/E Box-1 (front in the GuiLan
+   intersection, seen from every side)"), with or without C/D Cross-Line-1. While it stays
+   in the GuiLan exit it then pulls out without taking the lights again (it was seen
+   there); only if it moves back into the lane (B Box-2 or further) and comes forward
+   again does it hold them as before. A car only in C/D/E Box-2 (blind spot) keeps 60 s
+   (12/02 13:47-13:50 unchanged). 11/30-12/07: GuiLan green sooner at 11/30 13:53 (9 s),
+   12/02 08:28 (13 s), 11:37 (21 s, a rocking car), 12/04 11:10 (34 s), 12/07 10:44 (40 s,
+   and no red after #313 had left at 10:45:35); flags at real exits unchanged on every day
+   (12/07 10:45:35 stays flagged by check.py: the car pulled out under GuiLan green, which
+   the user accepts for a car seen in the intersection). 25 scenarios the same + new U1.
 
 ## 9. How to analyse a new log and verify a change
 

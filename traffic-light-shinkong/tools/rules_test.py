@@ -153,3 +153,9 @@ tb = [(3.0, "F", "B0"), (4.0, "F", "B0"), (8.0, "A", "B1"), (9.0, "B", "B0"), (1
       (13.0, "B", "B0"), (13.0, "B", "B1"), (14.0, "A", "B1"), (14.0, "B", "B0"), (14.0, "B", "B1"),
       (15.0, "A", "CL2"), (15.0, "B", "B0"), (16.0, "A", "B1"), (17.0, "F", "B2"), (18.0, "F", "B2")]
 run("T1 S backs out over A Cross-Line-2, seen at F Box-2: the car has gone", tb, 30, step=1.0, phase=0.995)
+# (u) a southbound car waits 30 s with its front in the GuiLan intersection (C/D/E Box-1 and Box-2
+# reporting, no C/D Cross-Line-1 yet), then leaves: 0x02/0x03 released after 20 s (12/07 10:44:30)
+uw = into + [(7.0, "E", "B2"), (8.0, "E", "B1")] + [(9.0 + k, "E", "B1") for k in range(30)] + \
+     [(9.5 + k, "E", "B2") for k in range(30)] + [(40.0, "C", "B1"), (40.5, "C", "CL1"), (41.0, "C", "B1")]
+run("U1 S waits 30 s at C/D/E Box-1 (front in the intersection): released after 20 s", uw, 55,
+    step=1.0, phase=0.995)

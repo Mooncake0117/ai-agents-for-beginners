@@ -158,7 +158,10 @@ confidence score:
     starts a car of that direction: a missed car is the dangerous failure, a
     false one only costs a short red.
   * A car that makes no progress for max_red (60 s) stops holding the lights
-    (a parked car or a box that keeps triggering) until it moves again.
+    (a parked car or a box that keeps triggering) until it moves again.  A
+    southbound car standing with C/D/E Box-1 still reporting has its front in
+    the GuiLan intersection, where every direction sees it: it stops holding
+    0x02/0x03 after max_red_exit (20 s) instead (the user, 12/08).
 
 Camera health: when a car's trip ends normally and no other car was in the
 lane, every zone on its route that should have fired and did not counts a
@@ -314,6 +317,7 @@ class Settings:
     backing_clear_s: float = _f(3.0, "... released this long after F Box-0 reports / "
                                      "C/D/E Box-1 goes quiet (s)", "Lights", 0, 30)
     max_red: int = _f(60, "A car that does not move holds the lights at most (s)", "Lights", 10, 600)
+    max_red_exit: int = _f(20, "... a southbound car at C/D/E Box-1 at most (s)", "Lights", 5, 600)
     blank_number: int = _f(0, "Number byte for a plain colour (0 = no digits)", "Lights", 0, 255)
 
     candidate_s: float = _f(3.0, "Car seen only outside the lane or at the mouth: dropped after silence (s)",
@@ -428,6 +432,7 @@ class Vehicle:
     out_why: str = ""
     parked: bool = False
     parked_front: int | None = None  # where it stood when it was parked
+    parked_exit: bool = False        # (u) parked with its front in the GuiLan intersection
     exit_back_at: float | None = None    # southbound: rolled back from C/D/E Box-1 into the exit
     back_at: float | None = None     # northbound: rolled back into the HuoShih mouth after it had left
     partner_n: int | None = None     # southbound possibility beside that rolled-back northbound car
@@ -607,7 +612,7 @@ class Tracker:
             if (best.parked and best.in_lane and not best.backing and spot != 0
                     and self._behind_rear(best, spot, t) == 1):
                 best.backing = True
-                self.e.event(f"{self._name(best)} stood {self.s.max_red} s and moves again: backwards "
+                self.e.event(f"{self._name(best)} stood {self._parked_s(best)} s and moves again: backwards "
                              f"({label(key)})", "EVENT")
             self._attach(best, t, key, spot, None)
             if spot == 1 and best.direction == S:
@@ -953,6 +958,7 @@ class Tracker:
             return                                      # a finished car's last messages
         a = self._ahead(v, spot)
         new_line = move == v.direction and v.crossed[spot][0] == t
+        was = v.front
         if a > 0:
             jump = move is None and self._box_steps(v, spot) >= 2
             v.front = spot
@@ -971,8 +977,11 @@ class Tracker:
             v.first.setdefault(spot, t)
             v.progress = v.moved = t
             v.base += s.score_line if move else s.score_box
-            if v.parked:
-                v.parked = False
+            if v.parked and v.parked_exit and was >= MOUTH[N]:
+                pass                                    # (u) it was in the GuiLan exit, seen from every
+                                                        # side: it pulls out without the lights
+            elif v.parked:
+                v.parked = v.parked_exit = False
                 self.e.event(f"{self._name(v)} moves again at {label(key)}", "EVENT")
         if move == v.direction and spot in (2, 5, 8):
             v.inside = True                             # crossed a line in its direction
@@ -1101,13 +1110,16 @@ class Tracker:
                 if v.state == "leaving":
                     v.state = "active"
 
+    def _parked_s(self, v):
+        return self.s.max_red_exit if v.parked_exit else self.s.max_red
+
     def _moved_back(self, v, t, why, line=False):
         d = v.direction
         if v.parked and v.parked_front is not None and v.inside:
             lo, hi = sorted((v.front, v.parked_front))
             back = [b for b in BOX_SPOTS if (lo <= b < hi if d == S else lo < b <= hi)]
             if len(back) >= 2:                          # clearly reversing: two boxes back
-                self._stop_arterial(v, t, f"stood {self.s.max_red} s, then moved back two boxes")
+                self._stop_arterial(v, t, f"stood {self._parked_s(v)} s, then moved back two boxes")
         if (v.front - MOUTH[d]) * SIGN[d] <= 0:          # back at its entry end
             if d == S:
                 self._merge_into(v, t)
@@ -1211,6 +1223,16 @@ class Tracker:
                     self.finish(v, t, "ended", f"left at HuoShih (A Box-1, its lane boxes quiet "
                                                f"{s.gone_s:g} s)")
                     continue
+            if (not v.parked and v.direction == S and v.front == OUTER_BOX[S]
+                    and t - v.progress >= s.max_red_exit
+                    and t - max(v.zones.get(k, -1e18) for k in GUILAN_OUT) <= s.gone_s):
+                # (u) its front is in the GuiLan intersection (C/D/E Box-1 keeps reporting): every
+                # direction sees it, so it stops holding 0x02/0x03 sooner (the user, 12/08)
+                v.parked = v.parked_exit = True
+                v.parked_front = v.front
+                self.e.event(f"{self._name(v)} has waited {s.max_red_exit} s at C/D/E Box-1 (front in "
+                             f"the GuiLan intersection, seen from every side); it no longer holds "
+                             f"the lights", "EVENT")
             if not v.parked and t - v.progress >= s.max_red:
                 v.parked = True
                 v.parked_front = v.front
