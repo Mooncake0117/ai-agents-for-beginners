@@ -651,7 +651,7 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 7a91685c | 12/05 rule s (item 31) (runs from 12/06 00:00) |
 | 9fddc0dd | 12/06 rule t (item 33) (runs from 12/07 00:00) |
 | 63f6537d | 12/08 rule u (item 36) (runs from 12/09 00:00) |
-| (next) | 12/09 rule v (item 38) (**latest**) |
+| 39f36e99 | 12/09 rule v (item 38) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)
