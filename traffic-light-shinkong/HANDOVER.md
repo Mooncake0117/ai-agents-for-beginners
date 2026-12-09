@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 9fddc0dd from 12/07 00:00; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 63f6537d from 12/09 00:00; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -561,6 +561,29 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    (12/07 10:45:35 stays flagged by check.py: the car pulled out under GuiLan green, which
    the user accepts for a car seen in the intersection). 25 scenarios the same + new U1.
 
+37. **12/08 log (9fddc0dd, Tuesday):** 217 S + 218 N real exits; flags only fast
+   northbound all-red (7x, safe). Cameras 100% except C/D CL1 217/219, A CL2 215/218.
+   63f6537d would change nothing. Rules: m 1x, A CL2 back-out stop 1x, t/a/r 0x.
+   - 10:40:28 the southbound car's own second A Cross-Line-1 (it had crossed A
+     Cross-Line-2 backwards at :25 and drove on) made #286 live, m dropped it 4 s later;
+     the replay keeps it one car; no light change.
+   - 13:53:46 southbound #647 lost 20 s (0x02/0x03 red ~20 s extra): a southbound and a
+     northbound car passed, then a second A Box-1 / B Box-0 / A Cross-Line-1 / B
+     Cross-Line-1 with no exit; unclear what it was (record only).
+   - 14:35:07 two southbound cars 5 s apart: the first was ended 0 s before its C
+     Cross-Line-1 (GuiLan traffic in E Box-1 counted as its Box-1), the second car's
+     crossing then had no car (#769, "no camera saw it enter"); 0x02/0x03 red throughout.
+   - 16:07:59 northbound #1000 lost 20 s (0x00 red ~18 s extra): item 38.
+
+38. **12/09 build: rule v:** 12/08 16:07:56 two northbound cars 3 s apart; the first went
+   B Box-2 -> B Box-1 -> B Box-0 and its B Cross-Line-2 came 1 s late, after its B Box-0,
+   so the line went to the second car (at B Box-2, the line one step ahead); the second
+   car's own B Cross-Line-2 at :59 then made a phantom. Now a B Cross-Line (either
+   direction) within 2 s after a car in the lane went past the B lines without its own
+   crossing is that car's late report, before any car behind it. 11/30-12/08: lights and
+   events identical except 12/08 16:08:05-16:08:24 (no phantom, HuoShih green ~18 s
+   sooner); flags the same; 26 scenarios the same + new V1.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -627,7 +650,8 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 5892fd88 | 12/04 rule q (item 29) (runs from 12/05 00:00) |
 | 7a91685c | 12/05 rule s (item 31) (runs from 12/06 00:00) |
 | 9fddc0dd | 12/06 rule t (item 33) (runs from 12/07 00:00) |
-| 63f6537d | 12/08 rule u (item 36) (**latest**) |
+| 63f6537d | 12/08 rule u (item 36) (runs from 12/09 00:00) |
+| (next) | 12/09 rule v (item 38) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)

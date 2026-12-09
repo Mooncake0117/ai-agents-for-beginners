@@ -90,6 +90,8 @@ confidence score:
     car explains reports at or up to two boxes ahead of it within 30 s, it was
     only unseen and holds the lights again (11/30 14:59:55).  A northbound car at B Box-1 or nearer HuoShih does not fade while
     0x01 is not green.  Candidates outside the lane drop after candidate_s.
+  * A B Cross-Line within 2 s after a car went past the B lines without its own
+    crossing is that car's late report, not a car behind it (12/08 16:07:56).
   * A message for no car fits: an unexplained lane box waits a few seconds and
     joins the car a cross-line then reveals behind it.
   * Backing up is seen as a cross-line crossed against the car's direction, or
@@ -826,6 +828,12 @@ class Tracker:
                 if not -2 <= a <= (3 if v.in_lane else 2) or self._blocked(v, spot, t):
                     continue
                 rank = (1, abs(a), -v.front * SIGN[move])   # nearest; the car further on first
+                if spot == 5 and a < 0 and v.in_lane and t - min(
+                        (tt for sp, tt in v.first.items() if (sp - spot) * SIGN[move] > 0),
+                        default=-1e18) <= 2.0:
+                    # (v) it went past the B lines without its crossing in the last 2 s: the
+                    # line is its late report, before a car behind it (12/08 16:07:56)
+                    rank = (0, v.vid)
             if best_rank is None or rank < best_rank:
                 best, best_rank = v, rank
         if best is None and spot == EXIT_LINE[move]:

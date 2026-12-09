@@ -159,3 +159,11 @@ uw = into + [(7.0, "E", "B2"), (8.0, "E", "B1")] + [(9.0 + k, "E", "B1") for k i
      [(9.5 + k, "E", "B2") for k in range(30)] + [(40.0, "C", "B1"), (40.5, "C", "CL1"), (41.0, "C", "B1")]
 run("U1 S waits 30 s at C/D/E Box-1 (front in the intersection): released after 20 s", uw, 55,
     step=1.0, phase=0.995)
+# (v) two northbound cars 3 s apart: the first car's B Cross-Line-2 comes after its B Box-0, the
+# second car's 3 s later: no third car (12/08 16:07:50-16:08:03, messages in log order)
+secs = [["E B2"], ["D CL2", "D B2", "C CL2"], ["E B1", "E B2"], ["C B1"], ["B B2", "D CL2", "C B1", "C B2"],
+        ["B B1", "E B2", "D B2", "C CL2"], ["B B1", "B B0", "B B2", "B CL2", "A B1"], ["B B0", "B B1", "B B2", "A CL2"],
+        ["A B1"], ["B B2", "B CL2", "B B1"], ["B B0", "B B1", "B B2"], ["A B1"], ["B B0", "A B1", "A CL2"], ["A B1"]]
+vn = [(3.0 + i + 0.01 * k, z.split()[0], z.split()[1]) for i, sec in enumerate(secs) for k, z in enumerate(sec)]
+run("V1 two northbound cars 3 s apart: the first car's late B Cross-Line-2 is not a third car", vn, 40,
+    step=1.0, phase=0.995)
