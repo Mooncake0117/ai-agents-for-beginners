@@ -177,3 +177,10 @@ secs = [["F B0"], ["A B1"], ["A B1"], ["B B0", "A B1", "A CL1", "E B1"], ["B B1"
 sw = [(3.0 + i + 0.01 * k, z.split()[0], z.split()[1]) for i, sec in enumerate(secs) for k, z in enumerate(sec)]
 run("S2 S at B Box-1, N coming in at GuiLan: C/D/E Box-2 is the northbound car's, one southbound car", sw, 40,
     step=1.0, phase=0.995)
+# (u) the released car pulls out 9 s after the release: D Cross-Line-1 28 s after its C Cross-Line-1
+# is the same car, no phantom and no GuiLan countdown (12/10 12:10:53-12:11:22)
+uw2 = into + [(7.0, "C", "B2"), (8.0, "C", "B1"), (8.5, "C", "CL1")] + \
+      [(9.0 + k, "C", "B1") for k in range(28)] + [(9.5 + k, "C", "B2") for k in range(28)] + \
+      [(37.0, "D", "CL1"), (38.0, "C", "B1"), (38.5, "E", "B1")]
+run("U2 S released at C/D/E Box-1 pulls out: the other camera's Cross-Line-1 is still that car", uw2, 50,
+    step=1.0, phase=0.995)

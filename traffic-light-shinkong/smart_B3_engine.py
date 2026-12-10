@@ -165,7 +165,9 @@ confidence score:
     (a parked car or a box that keeps triggering) until it moves again.  A
     southbound car standing with C/D/E Box-1 still reporting has its front in
     the GuiLan intersection, where every direction sees it: it stops holding
-    0x02/0x03 after max_red_exit (20 s) instead (the user, 12/08).
+    0x02/0x03 after max_red_exit (20 s) instead (the user, 12/08); when it then
+    pulls out, the other GuiLan camera's Cross-Line-1 is still that car (12/10
+    12:11:22: no phantom, no GuiLan countdown for it).
 
 Camera health: when a car's trip ends normally and no other car was in the
 lane, every zone on its route that should have fired and did not counts a
@@ -818,7 +820,9 @@ class Tracker:
             # over (and may have ended on it, or crossed back and over again): that
             # car, before any car behind it
             same_crossing = (prev is not None and spot in MULTI_CAMERA_LINES
-                             and prev[1] != cam and t - prev[0] <= MULTI_CAMERA_S
+                             and prev[1] != cam and (t - prev[0] <= MULTI_CAMERA_S
+                                                     # (u) or it waited in the GuiLan exit since
+                                                     or (v.parked_exit and v.live))
                              and not any(tt >= prev[0] and lab == label(key) for tt, lab in v.path))
             if not v.live and not (same_crossing and v.state == "ended"
                                    and t - v.end_time <= LINGER_S):

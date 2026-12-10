@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 39f36e99 from 12/10 00:00; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 4700b8ff from 12/11 00:00; 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -611,6 +611,24 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    fixed; 4 southbound cars end 1-2 s later (GuiLan red 1-2 s more); flags identical on
    every day; 27 scenarios the same + new "S2 S at B Box-1, N coming in at GuiLan".
 
+41. **12/10 log (39f36e99, Thursday):** 235 S + 248 N real exits. Cameras >= 97% (D CL1
+   97%, A CL2 245/249). 4700b8ff would change nothing on 12/10. Rule u 4x (3 in the
+   10:22-11:04 GuiLan-exit jam). Flag (live): 12:10:53 southbound #692 crossed C
+   Cross-Line-1 with its front in the intersection, waited ~28 s (GuiLan cars stood in
+   D Box-0), released by rule u at 12:11:13 (GuiLan green 12:11:16), pulled out at
+   12:11:22 under GuiLan green: the case the user accepted (12/08). Its D Cross-Line-1 at
+   12:11:22 then made a phantom exit and a 3 s GuiLan countdown that was cancelled: item 42.
+   Lost: 10:01:46 B Cross-Line-2 fired while a southbound car passed (misfire, rule 5);
+   13:40:48 four southbound cars in a row, one exit not seen (GuiLan red 20 s extra);
+   16:35:34 a northbound car rocked on the C/D lines (CL2, CL1 back, CL2 again 4-5 s
+   later): its second crossing made a phantom, HuoShih red ~13 s extra. Not built: giving
+   a re-crossing to the first car could hide a real second car (the dangerous failure).
+
+42. **12/11 build: rule u follow-up:** a car released by rule u that is still in the GuiLan
+   exit owns the other camera's C/D Cross-Line-1 when it pulls out, however long after its
+   first crossing (before: only within 3 s). 11/30-12/10: only 12/10 12:11:22 changes (no
+   phantom, no GuiLan countdown flash); flags the same; 28 scenarios the same + new U2.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -679,7 +697,8 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 9fddc0dd | 12/06 rule t (item 33) (runs from 12/07 00:00) |
 | 63f6537d | 12/08 rule u (item 36) (runs from 12/09 00:00) |
 | 39f36e99 | 12/09 rule v (item 38) (runs from 12/10 00:00) |
-| 4700b8ff | 12/10 rule s mirrored (item 40) (**latest**) |
+| 4700b8ff | 12/10 rule s mirrored (item 40) (runs from 12/11 00:00) |
+| (next) | 12/11 rule u follow-up (item 42) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)
@@ -692,3 +711,5 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
   C/D/E Box-1 (the cars that rolled back and left later).
 - Counting rocking southbound cars as "GuiLan back-outs"; they are turning around.
 - Judging with hindsight what the program could not know at that moment.
+- Calling a rule "confirmed" from a replay (12/10): a log only confirms the engine that
+  produced it; a replay of it with a newer engine is a test, not a confirmation.
