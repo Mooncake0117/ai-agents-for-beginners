@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 63f6537d from 12/09 00:00; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 39f36e99 from 12/10 00:00; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -584,6 +584,33 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    events identical except 12/08 16:08:05-16:08:24 (no phantom, HuoShih green ~18 s
    sooner); flags the same; 26 scenarios the same + new V1.
 
+39. **12/09 log (63f6537d, Wednesday, busiest so far):** 252 S + 263 N real exits; flags
+   only fast northbound all-red (safe). Cameras >= 98% (B B0 S 252/255, C/D CL1 252/255,
+   A CL2 257/263). 39f36e99 (rule v) would change only 14:12:34 (the same late B
+   Cross-Line-2 pattern: no phantom, HuoShih green 6 s sooner). Rule u once (16:59:38,
+   car out 2 s later, as intended).
+   - 10:26-10:46 a jam at the GuiLan exit: southbound cars queued, rolled back over C/D
+     Cross-Line-2 (possible northbound cars #380/#381 held HuoShih red ~40 s, keep-both as
+     designed), northbound #393/#430 lost 20 s, #437 stood 60 s at C/D/E Box-2. Safe;
+     record only.
+   - 15:03:48 two southbound cars 7 s apart: C/D pairing gave the first car's D
+     Cross-Line-1 also to the second; its real crossing at :55 then had no car. GuiLan
+     red throughout (record).
+   - 15:51:05 D Cross-Line-1 fired with D Cross-Line-2 for a northbound car coming in
+     (misfire, rule 5): a 3 s phantom southbound exit.
+   - 11:10:46 and 09:50:34: item 40 (11:10) / GuiLan-exit rocking (09:50, keep-both).
+
+40. **12/10 build: rule s mirrored (s2):** 12/09 11:10:46 southbound #531 at B Box-1 took
+   E Box-2 over a quiet B Box-2 (in-lane cars rank first) although a northbound car was at
+   GuiLan about to come in; its own B Cross-Line-1 at :48 then made a phantom, GuiLan red
+   ~20 s extra. Now a southbound car jumping over a quiet B Box-2 into C/D/E Box-2 comes
+   last among the cars ahead, like the northbound jump into B Box-1 (rule s). Same cause
+   found on 11/30 11:39:28 (phantom #457), 12/01 14:40:14 (phantom northbound car, then
+   two northbound cars tracked 20-40 s late: HuoShih red ~70 s in a row) and 12/03
+   16:31:15 (item 28 called the phantom a misfire: it was this). 11/30-12/09: those four
+   fixed; 4 southbound cars end 1-2 s later (GuiLan red 1-2 s more); flags identical on
+   every day; 27 scenarios the same + new "S2 S at B Box-1, N coming in at GuiLan".
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -651,7 +678,8 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 7a91685c | 12/05 rule s (item 31) (runs from 12/06 00:00) |
 | 9fddc0dd | 12/06 rule t (item 33) (runs from 12/07 00:00) |
 | 63f6537d | 12/08 rule u (item 36) (runs from 12/09 00:00) |
-| 39f36e99 | 12/09 rule v (item 38) (**latest**) |
+| 39f36e99 | 12/09 rule v (item 38) (runs from 12/10 00:00) |
+| (next) | 12/10 rule s mirrored (item 40) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)

@@ -114,6 +114,8 @@ confidence score:
     quiet B Box-2 while a southbound car at A Box-1 / in the mouth can take it:
     that B Box-1 is the southbound car coming in, which then keeps its own
     B Cross-Line-1 instead of a new car being made for it (the user, 12/03 10:44:46).
+    The same the other way: a southbound car at B Box-1 does not take C/D/E Box-2
+    over a quiet B Box-2 while a northbound car at GuiLan can (12/09 11:10:46).
   * The HuoShih mouth is one car wide, so while a southbound car backs into it
     from deeper in, a "new" southbound car seen only in the mouth since then
     (its rear, or a line it set off while reversing) is that same car.
@@ -574,8 +576,10 @@ class Tracker:
                         continue                        # (j) the car ahead's late B Box-2 (11/27 14:24:33)
                     # (s) a northbound car jumping over a quiet B Box-2 into B Box-1 comes last:
                     # B Box-1 is rather the southbound car in the mouth (12/03 10:44:42)
-                    jump_n = (v.direction == N and spot == 4 and b == 2
-                              and t - self.last.get(("B", "B2"), -1e18) > self.s.occupied_s)
+                    # (s2) the same for a southbound car jumping over a quiet B Box-2 into C/D/E
+                    # Box-2: that box is rather the northbound car at GuiLan (12/09 11:10:46)
+                    jump_n = (((v.direction == N and spot == 4) or (v.direction == S and spot == 7))
+                              and b == 2 and t - self.last.get(("B", "B2"), -1e18) > self.s.occupied_s)
                     rank = (1, 2 if jump_n else int(not v.in_lane), b, -v.seen)  # ahead; in the lane first
                 elif b == -1 and v.in_lane and not (spot == 0 and v.front > 1):
                     rank = (2, -v.seen)                 # the box just behind, car straddles both

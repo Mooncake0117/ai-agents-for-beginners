@@ -167,3 +167,13 @@ secs = [["E B2"], ["D CL2", "D B2", "C CL2"], ["E B1", "E B2"], ["C B1"], ["B B2
 vn = [(3.0 + i + 0.01 * k, z.split()[0], z.split()[1]) for i, sec in enumerate(secs) for k, z in enumerate(sec)]
 run("V1 two northbound cars 3 s apart: the first car's late B Cross-Line-2 is not a third car", vn, 40,
     step=1.0, phase=0.995)
+# (s) mirrored: a southbound car at B Box-1 and a northbound car about to come in at GuiLan; C/D/E
+# Box-2 over a quiet B Box-2 is the northbound car's, the southbound car keeps its B Cross-Line-1
+# (12/09 11:10:41-56, messages in log order)
+secs = [["F B0"], ["A B1"], ["A B1"], ["B B0", "A B1", "A CL1", "E B1"], ["B B1"], ["B B1", "B B0", "E B2", "E B1"],
+        ["B B1", "D B1"], ["B B2", "B CL1", "D B2", "D B1", "E B2"], ["C CL2", "D B2", "D CL2"], ["B B2"], ["C B2"],
+        ["C B2", "C B1", "B B1", "B B2", "B CL2"], ["C B2", "C CL1", "C B1", "B B0", "B B1", "B B2", "D CL1"],
+        ["C B1", "B B0", "B B1", "B B2"], ["D B1", "A B1", "E B2", "E B1"], ["D B1", "A CL2"]]
+sw = [(3.0 + i + 0.01 * k, z.split()[0], z.split()[1]) for i, sec in enumerate(secs) for k, z in enumerate(sec)]
+run("S2 S at B Box-1, N coming in at GuiLan: C/D/E Box-2 is the northbound car's, one southbound car", sw, 40,
+    step=1.0, phase=0.995)

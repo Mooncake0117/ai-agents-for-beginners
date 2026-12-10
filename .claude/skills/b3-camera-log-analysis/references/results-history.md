@@ -407,3 +407,9 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
 - 219 S / 218 N trips (+6 both lines, 1 unclear). Every stage 100% except C/D CL1 217/219
   and A CL2 215/218. Live: 217 + 218 real exits, flags only fast northbound all-red (7x,
   safe).
+
+## 2026-12-09 (Wednesday; 63f6537d; A Box-2 off)
+
+- 255 S / 263 N trips (+16 both lines, 4 unclear), the busiest day so far. B B0 (S)
+  252/255, C/D CL1 252/255, A CL2 257/263; all other stages 100%. 10:26-10:46 jam at the
+  GuiLan exit. Live: 252 + 263 real exits, flags only fast northbound all-red (safe).
