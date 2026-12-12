@@ -184,3 +184,18 @@ uw2 = into + [(7.0, "C", "B2"), (8.0, "C", "B1"), (8.5, "C", "CL1")] + \
       [(37.0, "D", "CL1"), (38.0, "C", "B1"), (38.5, "E", "B1")]
 run("U2 S released at C/D/E Box-1 pulls out: the other camera's Cross-Line-1 is still that car", uw2, 50,
     step=1.0, phase=0.995)
+# (w) B-line keep-both: a B Cross-Line crossed while a car of the other direction is just past it
+def secs_to(secs, t0=3.0):
+    return [(t0 + i + 0.01 * k, z.split()[0], z.split()[1]) for i, sec in enumerate(secs) for k, z in enumerate(sec)]
+w1 = [['D B0', 'C B1'], ['D B0'], ['D B0'], ['D CL2', 'E B2'], ['D B2', 'E B2'], ['E B2', 'B B2'], ['B B2'],
+      ['B B1', 'B CL2'], ['B B1', 'B B2', 'B CL1', 'B B0'], [], [], ['A B1'], ['A B1', 'A CL2', 'C B0'], ['F B2']]
+run("W1 N rocks over B Cross-Line-1 just past it: a possible southbound car, cancelled (12/11 16:49:52)",
+    secs_to(w1), 30, step=1.0, phase=0.995)
+w2 = [['F B0'], ['A B1'], ['A B1', 'A CL1'], ['B B0', 'B B1'], ['B B1', 'B B2'], ['B B2', 'B CL1'], ['B B2', 'B CL2'],
+      [], ['B B2'], ['C B2'], ['C B2', 'E B2'], ['C B1', 'C CL1'], ['C B1', 'D CL1'], ['C B1'], ['E B1']]
+run("W2 S over B Cross-Line-1, B Cross-Line-2 1 s later: a possible northbound car, cancelled (12/11 11:46:21)",
+    secs_to(w2), 30, step=1.0, phase=0.995)
+w3 = [['F B0'], ['A B1'], ['A B1', 'A CL1'], ['B B0', 'B B1'], ['B B1', 'B CL1'], ['B CL2', 'B B2'],
+      ['B B0', 'B B2'], ['B B0', 'C B2'], ['A B1', 'C B2'], ['A B1', 'A CL2', 'C CL1'], ['C B1', 'D CL1'], ['C B1']]
+run("W3 S over B Cross-Line-1, then a real northbound car over B Cross-Line-2 to HuoShih: confirmed",
+    secs_to(w3), 30, step=1.0, phase=0.995)

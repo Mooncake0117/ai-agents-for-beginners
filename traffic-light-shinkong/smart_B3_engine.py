@@ -138,6 +138,12 @@ confidence score:
   * GuiLan keep-both: a C/D Cross-Line-2 while a southbound car that rolled back
     from C/D/E Box-1 still stands in C/D/E Box-2 makes only a possible
     northbound car (11/23 11:00:54), not only within 3 s of the roll-back.
+  * B-line keep-both (the user, 12/12): a B Cross-Line crossed while a car of the
+    other direction is just past it (and so rocks back over it) makes only a
+    possible car, holding the lights.  It counts as a car once it is two boxes
+    past the B lines (a southbound one at C/D/E Box-2, a northbound one at
+    B Box-0: further than the rocking car's tail); it is dropped once the other
+    car went on its way and nothing reported ahead of it for gone_s.
   * Setting backing_stop (Off by default): while a car that had been in the
     lane backs out of its entry end (back in the mouth: A Box-2/B Box-0 or
     nearer HuoShih, C/D/E Box-2 or nearer GuiLan), the arterial behind it is
@@ -233,6 +239,7 @@ GUILAN_ARTERIAL = {("C", "B0"), ("D", "B0")}   # selects x1 / x2
 OTHER_ZONES = {("E", "B0"), ("F", "B1"), ("F", "B2")}  # kept for the record; F Box-1 and F Box-2
                                     # only show that a car backing out at HuoShih is outside (F Box-1
                                     # cannot say which car at F Box-0 turned right)
+OTHER = {S: N, N: S}
 MOUTH = {S: 3, N: 7}                # a car backing out is at its entry end: S spot <= 3, N spot >= 7
 BACK_END = {S: "HuoShih", N: "GuiLan"}     # where a car of that direction backs out
 HUOSHIH_OUT = ("F", "B0")           # a car backing out at HuoShih: 0x00 freed backing_clear_s after it,
@@ -445,6 +452,7 @@ class Vehicle:
     unseen: bool = False       # only seen when it left the lane
     moved: float = 0.0         # last time its front changed or it crossed a line
     possible_of: int | None = None   # made from a line that car may have set off rolling back
+    possible_b: bool = False         # (w) ... at the B Cross-Lines (else at the GuiLan exit)
     before_back: tuple | None = None  # (exit_time, outer_time, state, front, crossed) before it
                                       # crossed back into the GuiLan exit: undone if that line
                                       # turns out to be a northbound car's
@@ -909,6 +917,11 @@ class Tracker:
                 # keep both: the southbound car rolled back over the line, or a northbound
                 # car came in beside it (the GuiLan exit is two cars wide)
                 v.possible_of = reverse.vid
+            elif reverse is not None and spot == 5:
+                # (w) keep both at the B lines too: the car of the other direction just past
+                # them rocked back over the line, or a car of this direction is there beside
+                # it; the next messages tell (the user, 12/11 10:50:42, 11:46:21)
+                v.possible_of, v.possible_b = reverse.vid, True
             self._adopt(v, t, spot)
             self._attach(v, t, key, spot, move, created=True)
         elif move == S and spot == 8 and reverse is None:
@@ -1004,7 +1017,15 @@ class Tracker:
         elif v.front >= 4 if v.direction == S else v.front <= 6:
             v.inside = True                             # reached a box past the entry line
         self.e.trace(f"{label(key)} -> #{v.vid} ({v.state}, now at {v.where})")
-        if v.possible_of is not None and v.in_lane and (spot - MOUTH[N]) * SIGN[N] > 0:
+        if (v.possible_of is not None and v.possible_b and v.in_lane
+                and (v.front - 5) * SIGN[v.direction] >= 2):
+            v.possible_of, v.possible_b = None, False   # (w) two boxes past the B lines (C/D/E
+                                                        # Box-2 / B Box-0): further than the
+                                                        # rocking car's tail, its own way
+            self.e.event(f"{self._name(v)} confirmed ({label(key)}): a {NAME[v.direction]} car "
+                         f"after all", "EVENT")
+        if (v.possible_of is not None and not v.possible_b and v.in_lane
+                and (spot - MOUTH[N]) * SIGN[N] > 0):
             p = next((u for u in self.vehicles if u.vid == v.possible_of), None)
             v.possible_of = None                        # further in than the rolling car could be
             self.e.event(f"{self._name(v)} confirmed ({label(key)}): a northbound car after all", "EVENT")
@@ -1088,6 +1109,10 @@ class Tracker:
         if v.unseen:
             self.e.event(f"{self._name(v)} leaving at GuiLan, but no camera saw it enter "
                          f"the lane", "WARN")
+        elif v.possible_of is not None and v.possible_b:
+            self.e.event(f"{self._name(v)} possibly in the lane ({label(key)}): "
+                         f"{NAME[OTHER[v.direction]]} car #{v.possible_of} on the B lines may have "
+                         f"rocked back over it; both held until the next messages tell", "EVENT")
         elif v.possible_of is not None:
             self.e.event(f"{self._name(v)} possibly in the lane ({label(key)}): southbound car "
                          f"#{v.possible_of} at the GuiLan exit may have rolled back over it; "
@@ -1209,7 +1234,11 @@ class Tracker:
                     and t - max(v.zones.values(), default=-1e18) >= s.gone_s):
                 self.finish(v, t, "ended", f"left at HuoShih again (its boxes quiet {s.gone_s:g} s)")
                 continue
-            if v.possible_of is not None and self._possible_gone(v, t):
+            if v.possible_of is not None and v.possible_b and self._possible_b_gone(v, t):
+                self.finish(v, t, "cancelled", f"it was {NAME[OTHER[v.direction]]} car "
+                                               f"#{v.possible_of} rocking on the B lines")
+                continue
+            if v.possible_of is not None and not v.possible_b and self._possible_gone(v, t):
                 self.finish(v, t, "cancelled", f"it was southbound car #{v.possible_of} rolling "
                                                f"back at the GuiLan exit")
                 continue
@@ -1296,6 +1325,22 @@ class Tracker:
         out_again = p is None or not p.live or p.exit_time is not None or p.outer_time is not None
         exit_quiet = t - max(self.last.get(k, -1e18) for k in GUILAN_EXIT) >= self.s.gone_s
         return out_again and exit_quiet and t - v.born >= self.s.gone_s
+
+    def _possible_b_gone(self, v, t):
+        """(w) A possible car made at a B Cross-Line was the car of the other direction rocking
+        over it: that car went on its way (a northbound car into the HuoShih mouth, a southbound
+        car past B Box-2, or it has gone), nothing reported ahead of the possible car for gone_s
+        (B Box-2 and C/D/E Box-2 for a southbound one, B Box-1 and B Box-0 for a northbound
+        one), and the possible car itself got no further than the line."""
+        p = next((u for u in self.vehicles if u.vid == v.possible_of), None)
+        if v.direction == S:
+            went_on = p is None or not p.live or p.front <= MOUTH[S]
+            ahead = [("B", "B2")] + GUILAN_EXIT
+        else:
+            went_on = p is None or not p.live or p.front >= 6
+            ahead = [("B", "B1"), ("B", "B0")]
+        quiet = t - max(self.last.get(k, -1e18) for k in ahead) >= self.s.gone_s
+        return went_on and quiet and t - v.born >= self.s.gone_s
 
     def _merge_into(self, x, t):
         """Southbound car x backs into the one-car-wide HuoShih mouth.  A newer

@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 4700b8ff from 12/11 00:00 (still on 12/12; 00a13cf2 scheduled for 12/13 00:00); 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 4700b8ff from 12/11 00:00 (still on 12/12; the rule w build goes in at 12/13 00:00); 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -182,6 +182,12 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
   with C/D/E Box-1 reporting has its front in the GuiLan intersection, seen from every
   side, so 0x02/0x03 turning green is not unsafe: it is released after 20 s (rule u).
 - **Rule t is kept** (the user, 12/08), although close to the rule declined on 11/21.
+- **B-line keep-both (rule w, the user asked 12/12):** a B Cross-Line crossed while a car
+  of the other direction is just past it is not a full new car (the user: a northbound car
+  over B Cross-Line-2 blocks the one-car-wide part, so a southbound car with no A
+  Cross-Line-1 before is unlikely); it is a possible car decided by the next messages.
+  Not "no car at all": B Cross-Line-2 entries saved real northbound cars twice (12/10
+  10:58:02, 11:23:04) after the GuiLan keep-both had wrongly dropped them.
 - **No arterial stop for a mouth-only car** (a car that reaches A Box-2 but never passed
   A Cross-Line-1 and backs out to HuoShih: 10/30 12:22:59, 10/31 12:17:11, 13:26:48).
 - **Keep-both** only at the GuiLan C/D Cross-Line-2 (roll-back vs new northbound car) and
@@ -644,6 +650,25 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    (just over the 3 s C/D pairing), 16:02:40 D Cross-Line-1 with D Cross-Line-2 for a
    northbound car (misfire). Rule u once (09:00:42, car out 1 s later).
 
+44. **12/12 build: rule w, B-line keep-both (asked by the user):** 12/11 10:50:42, 15:57:01,
+   16:49:52 B Cross-Line-1 while a northbound car that had just crossed B Cross-Line-2 was
+   at B Box-1 / the B lines: the engine said "northbound car moving backwards" AND made a
+   full southbound car (B Cross-Lines are entry lines, the backup for a missed A
+   Cross-Line-1 / C/D Cross-Line-2; that was not keep-both). 11:46:21 the same the other
+   way (B Cross-Line-2 1 s after a southbound car's B Cross-Line-1). 11/30-12/11: 19 such
+   lines: all 8 southbound cars false (lost after 20 s, or 12/04 15:52:32 took a real car's
+   trip 20 s later); of 11 northbound, 6 lost, 5 left at HuoShih, 2 of them real cars the
+   GuiLan keep-both had wrongly cancelled (12/10 10:58:02, 11:23:04). Now: a possible car
+   (possible_b), holding the lights; a car once two boxes past the B lines (southbound C/D/E
+   Box-2, northbound B Box-0: B Box-2 / B Box-1 can be the rocking car's tail, first draft
+   confirmed 10:50:45 and 15:57:06 wrongly); dropped once the other car went on its way
+   (northbound into the mouth / southbound past B Box-2) and nothing ahead reported for
+   gone_s (B Box-2 + C/D/E Box-2 / B Box-1 + B Box-0, any car's: a real car's box may go to
+   the rocking car). Result 11/30-12/11: the 15 phantoms dropped in 3-8 s (red 4-9 s
+   instead of ~23 s); every real northbound car confirmed and out with 0x01 green; 12/10
+   10:57 the real car no longer blocked by a 60 s phantom (confirmed at B Box-2, out at
+   10:58:07); flags identical on every day; 29 scenarios the same + W1-W3.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -713,7 +738,8 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 63f6537d | 12/08 rule u (item 36) (runs from 12/09 00:00) |
 | 39f36e99 | 12/09 rule v (item 38) (runs from 12/10 00:00) |
 | 4700b8ff | 12/10 rule s mirrored (item 40) (runs from 12/11 00:00) |
-| 00a13cf2 | 12/11 rule u follow-up (item 42) (**latest**) |
+| 00a13cf2 | 12/11 rule u follow-up (item 42) (never installed: superseded) |
+| (next) | 12/12 rule w, B-line keep-both (item 44) (**latest**, for 12/13 00:00) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)
