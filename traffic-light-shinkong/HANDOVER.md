@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 4700b8ff from 12/11 00:00 (still on 12/12; the rule w build goes in at 12/13 00:00); 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 4700b8ff from 12/11 00:00 (still on 12/12; 626d1eba goes in at 12/13 00:00); 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -739,7 +739,7 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 39f36e99 | 12/09 rule v (item 38) (runs from 12/10 00:00) |
 | 4700b8ff | 12/10 rule s mirrored (item 40) (runs from 12/11 00:00) |
 | 00a13cf2 | 12/11 rule u follow-up (item 42) (never installed: superseded) |
-| (next) | 12/12 rule w, B-line keep-both (item 44) (**latest**, for 12/13 00:00) |
+| 626d1eba | 12/12 rule w, B-line keep-both (item 44) (**latest**, for 12/13 00:00) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)
