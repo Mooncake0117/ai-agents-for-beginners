@@ -420,3 +420,9 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
   CL1 235/238 (D CL1 97%), A CL2 245/249; others >= 99%. Jam at the GuiLan exit
   10:22-11:04. Live: 235 + 248 real exits; one flag: 12:10:53 a car released by rule u
   pulled out under GuiLan green (accepted by the user).
+
+## 2026-12-11 (Friday; 4700b8ff; A Box-2 off)
+
+- 263 S / 259 N trips (+17 both lines, 7 unclear), the busiest day so far. Every stage 100%
+  except A CL2 249/259 (96%, 1-2 misses an hour, no outage; lowest A CL2 since 11/30).
+  Live: 263 + 259 real exits, flags only fast northbound all-red (safe).

@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 4700b8ff from 12/11 00:00; 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 4700b8ff from 12/11 00:00 (still on 12/12; 00a13cf2 scheduled for 12/13 00:00); 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -628,6 +628,21 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    exit owns the other camera's C/D Cross-Line-1 when it pulls out, however long after its
    first crossing (before: only within 3 s). 11/30-12/10: only 12/10 12:11:22 changes (no
    phantom, no GuiLan countdown flash); flags the same; 28 scenarios the same + new U2.
+
+43. **12/11 log (4700b8ff, Friday, busiest so far):** 263 S + 259 N real exits; flags only
+   fast northbound all-red (safe). Cameras 100% except A CL2 249/259 (96%: 1-2 misses an
+   hour all day, no outage; a missed A Cross-Line-2 only costs the 3 s A Box-1 end).
+   00a13cf2 would change nothing on 12/11. No new rule; 00a13cf2 goes in on 12/13.
+   Lost (10, all safe): B Cross-Line misfires while a car passed the other way (10:50:42,
+   11:46:21, 15:57:01, 16:49:52; rule 5); keep-both possible northbound cars at a rocking
+   GuiLan exit (10:40:39); queue / rocking at the GuiLan exit taking the next southbound
+   car's exit (09:26:50 behind #183; 13:57:54: #941 revived by an incoming northbound
+   car's E Box-2 took #943's C Cross-Line-1); 09:17:06 a northbound car crossed C/D
+   Cross-Line-2 twice at the GuiLan entrance and backed out (same pattern as 12/10
+   16:35:34, not built); 16:05:00 northbound exit without A Cross-Line-2. Phantom exits:
+   10:49:12 D Cross-Line-1 3.0x s after C Cross-Line-1 of a car standing at the exit
+   (just over the 3 s C/D pairing), 16:02:40 D Cross-Line-1 with D Cross-Line-2 for a
+   northbound car (misfire). Rule u once (09:00:42, car out 1 s later).
 
 ## 9. How to analyse a new log and verify a change
 
