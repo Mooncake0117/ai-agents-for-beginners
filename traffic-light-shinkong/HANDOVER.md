@@ -669,6 +669,16 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    10:57 the real car no longer blocked by a 60 s phantom (confirmed at B Box-2, out at
    10:58:07); flags identical on every day; 29 scenarios the same + W1-W3.
 
+45. **12/12 log (4700b8ff, Saturday):** 141 S + 141 N real exits; flags only fast
+   northbound all-red (safe). Cameras >= 99% (B B0 S 140/141, C/D CL2 140/141).
+   626d1eba (from 12/13) would change only 11:11:50: B Cross-Line-2 1 s after a
+   southbound car's B Cross-Line-1 (rule w case): the possible northbound car is dropped
+   at 11:11:53 instead of fading at 11:13:00, and the real northbound car that came in at
+   11:12:22 is confirmed at B Box-2 and out at 11:12:40 with 0x01 green (HuoShih green
+   ~26 s sooner). Record only: 09:56:02 D Cross-Line-1 5 s after the C Cross-Line-1 of a
+   car standing at the exit made a short phantom exit (GuiLan already red; as 12/11
+   10:49:12). No new rule.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
