@@ -173,7 +173,9 @@ confidence score:
     the GuiLan intersection, where every direction sees it: it stops holding
     0x02/0x03 after max_red_exit (20 s) instead (the user, 12/08); when it then
     pulls out, the other GuiLan camera's Cross-Line-1 is still that car (12/10
-    12:11:22: no phantom, no GuiLan countdown for it).
+    12:11:22: no phantom, no GuiLan countdown for it).  For the same reason a
+    southbound car that has left is brought back into the GuiLan exit by a C/D/E
+    Box-2 message only once its C/D/E Box-1 has gone quiet (12/13 14:36:00).
 
 Camera health: when a car's trip ends normally and no other car was in the
 lane, every zone on its route that should have fired and did not counts a
@@ -621,7 +623,11 @@ class Tracker:
                     best = self._new(t, key, S, 1, self.s.score_candidate_s + self.s.score_box)
                 best.partner_n = back.vid
         if best is not None:
-            if not best.live and best.direction == S and spot == 7 and self._standing(best, t):
+            if (not best.live and best.direction == S and spot == 7 and self._standing(best, t)
+                    and t - max(best.zones.get(k, -1e18) for k in GUILAN_OUT) > 1.0):
+                # (x) only once its C/D/E Box-1 has gone quiet: while Box-1 still reports, its
+                # front is in the GuiLan intersection, seen from every side (rule u), and that
+                # C/D/E Box-2 is its own rear, not a roll-back into the exit (12/13 14:36:00)
                 self._revive(best, t, label(key))
             elif not best.live:
                 self.e.trace(f"{label(key)} -> #{best.vid} (has left)")

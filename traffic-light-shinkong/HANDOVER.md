@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 4700b8ff from 12/11 00:00 (still on 12/12; 626d1eba goes in at 12/13 00:00); 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** 626d1eba from 12/13 00:00; 4700b8ff 12/11-12/12; 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -679,6 +679,23 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    car standing at the exit made a short phantom exit (GuiLan already red; as 12/11
    10:49:12). No new rule.
 
+46. **12/13 log (626d1eba from 00:00, Sunday; first live day of rule w):** 26 S + 29 N real
+   exits, 0 flagged live. Cameras 100%. No B-line keep-both case happened. 20:34:43 the
+   HuoShih roll-back keep-both (rule k) resolved in 5 s as designed. 14:35:54-14:36:30 a
+   southbound car stood ~35 s with its front in the GuiLan intersection (E Box-1 every
+   second, E Box-2 now and then): ended, revived by E Box-2, ended, ... GuiLan green at
+   14:36:08, countdown 14:36:10, red 14:36:12: item 47.
+
+47. **12/14 build: rule x (follows the user's rule u reasoning):** a southbound car that has
+   left and stands at C/D/E Box-1 is brought back into the GuiLan exit by a C/D/E Box-2
+   message only once its Box-1 has gone quiet (last Box-1 more than 1 s before): while Box-1
+   still reports its front is in the intersection, seen from every side, and the Box-2 is
+   its rear (or a northbound car arriving). Box revivals happened 10-40 times a weekday,
+   5-22 of them restarting a GuiLan countdown after the release; now 26->6 (12/07), 37->15
+   (12/11). GuiLan red 55-115 s less per weekday (12/02, 12/07, 12/09, 12/11); phantom
+   exits and lost cars unchanged; flags identical on all 14 days (11/30-12/13); 32
+   scenarios the same + X1 (12/13 14:36 pattern).
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -749,7 +766,8 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 39f36e99 | 12/09 rule v (item 38) (runs from 12/10 00:00) |
 | 4700b8ff | 12/10 rule s mirrored (item 40) (runs from 12/11 00:00) |
 | 00a13cf2 | 12/11 rule u follow-up (item 42) (never installed: superseded) |
-| 626d1eba | 12/12 rule w, B-line keep-both (item 44) (**latest**, for 12/13 00:00) |
+| 626d1eba | 12/12 rule w, B-line keep-both (item 44) (runs from 12/13 00:00) |
+| (next) | 12/14 rule x (item 47) (**latest**) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)

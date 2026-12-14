@@ -199,3 +199,9 @@ w3 = [['F B0'], ['A B1'], ['A B1', 'A CL1'], ['B B0', 'B B1'], ['B B1', 'B CL1']
       ['B B0', 'B B2'], ['B B0', 'C B2'], ['A B1', 'C B2'], ['A B1', 'A CL2', 'C CL1'], ['C B1', 'D CL1'], ['C B1']]
 run("W3 S over B Cross-Line-1, then a real northbound car over B Cross-Line-2 to HuoShih: confirmed",
     secs_to(w3), 30, step=1.0, phase=0.995)
+# (x) a southbound car has left and waits with its front in the GuiLan intersection: C/D/E Box-2 (its rear)
+# while C/D/E Box-1 still reports does not bring it back, 0x02/0x03 stay green (12/13 14:35:54-14:36:28)
+xw = into + [(7.0, "C", "B2"), (8.0, "C", "B1"), (8.5, "C", "CL1"), (8.6, "D", "CL1"), (9.0, "C", "B1"), (10.0, "C", "B1")]
+xw += [(11.0 + k, "E", "B1") for k in range(20)] + [(15.5 + 4 * k, "E", "B2") for k in range(4)]
+run("X1 S left, front in the GuiLan intersection: Box-2 with Box-1 still reporting is not a roll-back", xw, 40,
+    step=1.0, phase=0.995)
