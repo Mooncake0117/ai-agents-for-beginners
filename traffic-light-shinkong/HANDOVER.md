@@ -90,7 +90,7 @@ F Box-1 / F Box-2 / E Box-0 are recorded only.
   Stop-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   Start-ScheduledTask -TaskName "ShinKong Traffic Light B3"
   ```
-- **Installed:** 626d1eba from 12/13 00:00; 4700b8ff 12/11-12/12; 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
+- **Installed:** b5e36c65 from 12/15 00:00; 626d1eba 12/13-12/14; 4700b8ff 12/11-12/12; 39f36e99 12/10; 63f6537d 12/09; 9fddc0dd 12/07-12/08; 7a91685c 12/06 00:00; 5892fd88 12/05 00:00; 419808ec 12/04 00:00; c3cdb4e5 12/03 00:00; c9fa65e3 11/29 08:24-12/02; 58c99d12 11/28 03:38 (A Box-2 switched off at the
   same time); f18909da 11/27 01:28:52; c0414021 11/24 05:40 (fade_to_s 20 s since 11/24
   05:42:06); 1c81bcfb on 11/23; f8d41076 11/21 05:50-11/22; 11/20 still ran 6958870f.
   Tell the versions apart by their own messages (whichver.py cannot separate close builds).
@@ -696,6 +696,18 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    exits and lost cars unchanged; flags identical on all 14 days (11/30-12/13); 32
    scenarios the same + X1 (12/13 14:36 pattern).
 
+48. **12/14 log (626d1eba, Monday, busiest so far):** 290 S + 290 N real exits; one flag, a
+   fast northbound exit under all-red (safe). Cameras 100% except A CL2 285/290. First live
+   rule w case: 10:06:27 B Cross-Line-2 1 s after a southbound car's B Cross-Line-1 -> a
+   possible northbound car, dropped at 10:06:30; the southbound car left at 10:06:34 (as
+   designed). b5e36c65 (rule x, from 12/15) on 12/14: box revivals 32 -> 12, GuiLan
+   countdown restarts 19 -> 8, GuiLan red 85 s less, flags identical. Lost (record only):
+   10:04:41 GuiLan keep-both possible northbound car at a busy exit, never confirmed (20 s
+   HuoShih red); 17:06:01 after a northbound car's HuoShih roll-back (rule k) a car stood
+   ~15 s in B Box-0..B Box-2 and went out over A Cross-Line-2 (the southbound car backing
+   out or the northbound car leaving again: ambiguous), GuiLan red 20 s extra; 13:20:52 a
+   short phantom exit. No new rule.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
@@ -767,7 +779,7 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
 | 4700b8ff | 12/10 rule s mirrored (item 40) (runs from 12/11 00:00) |
 | 00a13cf2 | 12/11 rule u follow-up (item 42) (never installed: superseded) |
 | 626d1eba | 12/12 rule w, B-line keep-both (item 44) (runs from 12/13 00:00) |
-| b5e36c65 | 12/14 rule x (item 47) (**latest**) |
+| b5e36c65 | 12/14 rule x (item 47) (**latest**, runs from 12/15 00:00) |
 | dbcfbabd, f499a3c0 | analysis notes (results-history.md) |
 
 ## 12. Mistakes made before (do not repeat)

@@ -437,3 +437,8 @@ Hit rates are "hit (healthy)" from section 6 unless noted; S = southbound, N = n
 
 - 26 S / 29 N trips (1 unclear), very light. Every stage 100%. Live: 26 + 29 real exits,
   0 flagged.
+
+## 2026-12-14 (Monday; 626d1eba; A Box-2 off)
+
+- 291 S / 290 N trips (+14 both lines, 8 unclear), the busiest day so far. Every stage 100%
+  except A CL2 285/290. Live: 290 + 290 real exits, one fast northbound all-red flag (safe).
