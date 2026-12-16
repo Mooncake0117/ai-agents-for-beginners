@@ -708,6 +708,18 @@ cars 21 -> 3 (left: B lines, 10/28 11:04:45, 10/29 12:53:47, 10/30 14:33:13). Co
    out or the northbound car leaving again: ambiguous), GuiLan red 20 s extra; 13:20:52 a
    short phantom exit. No new rule.
 
+49. **12/15 log (b5e36c65 from 00:00, Tuesday; first live day of rule x):** 173 S + 177 N
+   real exits, 0 flagged live. Cameras >= 97% (A CL1 171/173, B B0 S 172/173, A CL2
+   172/177). Box revivals 6 (rule x). The program restarted at 23:32:49 without a stop
+   line before it (last decision 22:48:14; asked the user whether that was them).
+   Rule w once, 14:40:55, not cancelled: two southbound cars 3 s apart, the second rocked
+   over B Cross-Line-2 at B Box-1; its later C/D/E Box-2 went to the first (leaving) car
+   and its C Cross-Line-1 at 14:41:00 made a phantom exit, so it never "went on" and
+   both it and the possible northbound car faded after 20 s (HuoShih red ~20 s extra).
+   Not changed: dropping a possible northbound car without its partner going on could
+   drop a real northbound car waiting at the B lines. 14:15-14:16 a queue at the GuiLan
+   exit (southbound #673 lost, GuiLan red throughout). No new rule.
+
 ## 9. How to analyse a new log and verify a change
 
 1. Upload: `B3_log_YYYY-MM-DD.txt` and `B3_decisions_YYYY-MM-DD.txt` (UTF-16 or UTF-8).
